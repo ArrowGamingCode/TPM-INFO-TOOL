@@ -5992,6 +5992,9 @@ $itemResetTpm.Add_Click({
         $help.Enabled   = $true
     }
 
+	$itemPrintPCR.Enabled = $true
+	$itemPrintPCR.ForeColor = [System.Drawing.Color]::Black
+
     $menuDev.DropDownItems.Add((New-Object System.Windows.Forms.ToolStripSeparator))
 
     $ItemCertChainRepair = $menuDev.DropDownItems.Add("Attempt Certificate Chain Repair")
