@@ -4546,12 +4546,6 @@ function Show-UIOutput ($Data) {
 
     Print-CodBrokerStatus -CycleResult $Data.CodBrokerCycleStatus -CodBroker $Data.CodBroker -BrokerExe $Data.BrokerExe
 
-    if ($Data.Randgrid.AnyFailed) {
-        Log-Output '[FAIL] Ricochet install issues' 'Red'
-    } else {
-        Log-Output "[PASS] Ricochet" 'Green'
-    }
-
     if ($Data.FaceitService) {
         Log-Output 'FaceIT Found'
     }
@@ -4683,8 +4677,13 @@ function Show-UIOutput ($Data) {
 
     $atviData = $Data.Randgrid.Data
 
+    $AnyFailedText = '[PASS]'
+    if ($Data.Randgrid.AnyFailed) {
+       $AnyFailedText = '[WARN]'
+    }
+
+    Log-Output $("`n--- Anticheat --- " + $AnyFailedText) 'Cyan' $false -ConsoleOnly:$consoleOption
     if ($atviData) {
-        Log-Output "`n--- Anticheat ---" 'Cyan' $false -ConsoleOnly:$consoleOption
         $displayObjects = $atviData | Select-Object ServiceName, Store, Drive, FileExists, MD5, Driver, Status
         $formattedLines = ($displayObjects | Format-Table -AutoSize | Out-String) -split "`r?\n" | Where-Object { $_ -ne '' }
 
@@ -4694,6 +4693,8 @@ function Show-UIOutput ($Data) {
             $color = if ($atviData[$i].Passed) { 'Green' } else { 'Red' }
             Log-Output $formattedLines[$i + 2] $color $false $consoleOption
         }
+    }else{
+        Log-Output "[WARN] Ricochet not installed" 'DarkYellow'
     }
 
     Log-Output "`n--- SECURE BOOT KEYS ---" 'Cyan'
